@@ -1,0 +1,6 @@
+=== EXERCISE 11: COPY Files ===
+Task: Your application needs a configuration file.
+1. Edit the Dockerfile.
+2. Use the 'COPY' instruction to move the local 'config.json' file into '/app/config.json'.
+3. Build and Run.
+4. Run 'check_solution'.

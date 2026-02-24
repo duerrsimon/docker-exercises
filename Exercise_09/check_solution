@@ -1,0 +1,8 @@
+#!/bin/bash
+if [ "$APP_MODE" == "production" ]; then
+    echo "✅ Success! APP_MODE is set to '$APP_MODE'."
+else
+    echo "❌ APP_MODE is incorrect or empty."
+    echo "   Current value: '$APP_MODE'"
+    echo "   Did you add 'ENV APP_MODE=production' to the Dockerfile?"
+fi

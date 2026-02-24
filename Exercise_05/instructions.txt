@@ -1,0 +1,3 @@
+=== EXERCISE 5 ===
+Task: A 'requirements.txt' file is present. Install the packages listed in it using pip.
+Once done, run 'check_solution' to verify.

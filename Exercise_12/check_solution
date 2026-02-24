@@ -1,0 +1,10 @@
+#!/bin/bash
+PY_VERSION=$(python --version)
+if [[ "$PY_VERSION" == *"3.7"* ]]; then
+    echo "✅ Success! Python version is $PY_VERSION."
+else
+    echo "❌ Incorrect version."
+    echo "   Current: $PY_VERSION"
+    echo "   Target:  Python 3.7"
+    echo "   Hint: Change 'FROM python:latest' to 'FROM python:3.7-slim'"
+fi

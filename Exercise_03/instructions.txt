@@ -1,0 +1,4 @@
+=== EXERCISE 3 ===
+Task: Create a new micromamba environment named 'ml' and install 'pytorch' inside it.
+Note: You are already user 'mambauser'.
+Once done, run 'check_solution' to verify.

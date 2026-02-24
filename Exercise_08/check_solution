@@ -1,0 +1,8 @@
+#!/bin/bash
+if [ "$CONFIG_KEY" == "12345" ]; then
+    echo "✅ Success! CONFIG_KEY is correctly set to '12345'."
+else
+    echo "❌ CONFIG_KEY is missing or incorrect."
+    echo "   Current value: '$CONFIG_KEY'"
+    echo "   Did you run: docker run -it -e CONFIG_KEY=12345 ... ?"
+fi

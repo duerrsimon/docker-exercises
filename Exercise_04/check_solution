@@ -1,0 +1,6 @@
+#!/bin/bash
+if micromamba env list | grep -q "my_env"; then
+    echo "✅ Success! The environment 'my_env' was created."
+else
+    echo "❌ Environment 'my_env' not found. Did you use 'micromamba create -f environment.yml'?"
+fi

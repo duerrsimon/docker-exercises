@@ -1,0 +1,60 @@
+#!/bin/bash
+set -eu
+
+PROJECT_DIR="/root/project"
+
+cd "$PROJECT_DIR" 2>/dev/null || {
+  echo "❌ Unable to find project directory: $PROJECT_DIR"
+  exit 1
+}
+
+# 1) Check git repo
+if [ ! -d ".git" ]; then
+  echo "❌ Git repository not initialized in $PROJECT_DIR."
+  echo "   Run: git init"
+  exit 1
+fi
+
+# 2) Check pre-commit installed
+if ! command -v pre-commit >/dev/null 2>&1; then
+  echo "❌ pre-commit is not installed."
+  echo "   Install it inside the container with: pip install pre-commit"
+  echo "   Or run: pre-commit run --all-files from your host if you prefer."
+  exit 1
+fi
+
+echo "ℹ️ Running pre-commit hooks on all files (this may take a moment)..."
+# Run pre-commit on all files. This installs hook environments as needed and will either:
+#  - return 0 if all hooks passed, or
+#  - return non-zero if hooks failed or modified files.
+pre-commit run --all-files
+PRECOMMIT_EXIT=$?
+
+# After running hooks, check if repository has unstaged/modified files
+# — if hooks modified files, git status will show them.
+if [ -n "$(git status --porcelain)" ]; then
+  echo
+  echo "⚠️ pre-commit has modified some files to fix formatting/linting."
+  echo "   To finish, stage and commit those changes so hooks run on commit as well:"
+  echo
+  echo "     git add -A"
+  echo "     git commit -m \"Apply pre-commit fixes\""
+  echo
+  echo "   Then re-run: check_solution"
+  exit 1
+fi
+
+# If pre-commit returned non-zero but no files are modified, something failed.
+if [ "$PRECOMMIT_EXIT" -ne 0 ]; then
+  echo
+  echo "❌ pre-commit reported failures (non-zero exit) but no files were modified."
+  echo "   Inspect the output above to see which hook failed and why."
+  echo "   You can re-run a specific hook for debugging, e.g.:"
+  echo "     pre-commit run black --all-files"
+  exit 1
+fi
+
+# Success
+echo "✅ Success! pre-commit ran and all hooks passed. Files are formatted and clean."
+exit 0
+

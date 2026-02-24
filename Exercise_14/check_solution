@@ -1,0 +1,35 @@
+#!/bin/bash
+set -e
+
+FILE="protein_voxel_features.npy"
+
+# Ensure the file exists
+if [ ! -f "$FILE" ]; then
+    echo "❌ File '$FILE' not found in the current directory."
+    exit 1
+fi
+
+# Run Python validation
+python3 <<'EOF'
+import numpy as np
+
+expected_shape = (104622, 8)
+fname = "protein_voxel_features.npy"
+
+try:
+    arr = np.load(fname)
+except Exception as e:
+    print(f"❌ Failed to load '{fname}': {e}")
+    raise SystemExit(1)
+
+print(f"Loaded: {fname}")
+print("Shape:", arr.shape)
+
+if arr.shape == expected_shape:
+    print("✅ Success! Array shape is correct:", expected_shape)
+    raise SystemExit(0)
+else:
+    print("❌ Incorrect shape. Expected", expected_shape, "but got", arr.shape)
+    raise SystemExit(1)
+EOF
+

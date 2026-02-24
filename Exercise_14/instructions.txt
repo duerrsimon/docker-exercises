@@ -1,0 +1,14 @@
+=== EXERCISE 14 ===
+
+This exercise provides a Python project that you want to run. 
+
+
+Your task inside the container:
+1. Install moleculekit using pip
+2. Try running the run.py file 
+   Install any missing dependencies using pip or micromamba 
+   There might be files missing, modify the dockerfile so that they are copied into the container
+
+When you're done, run:
+    check_solution
+

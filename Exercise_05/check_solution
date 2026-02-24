@@ -1,0 +1,6 @@
+#!/bin/bash
+if pip show flask > /dev/null && pip show requests > /dev/null; then
+    echo "✅ Success! Flask and Requests are installed."
+else
+    echo "❌ Packages missing. Did you run 'pip install -r requirements.txt'?"
+fi

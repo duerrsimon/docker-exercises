@@ -1,0 +1,9 @@
+#!/bin/bash
+CURRENT_DIR=$(pwd)
+if [ "$CURRENT_DIR" == "/usr/src/app" ]; then
+    echo "✅ Success! You are in the correct directory: $CURRENT_DIR"
+else
+    echo "❌ Wrong directory."
+    echo "   You are currently in: $CURRENT_DIR"
+    echo "   Did you add 'WORKDIR /usr/src/app' to the Dockerfile?"
+fi

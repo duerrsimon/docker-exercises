@@ -1,0 +1,4 @@
+=== EXERCISE 2 ===
+Task: Install the 'torch' (PyTorch) package into the system python environment.
+Use pip to install it.
+Once done, run 'check_solution' to verify.

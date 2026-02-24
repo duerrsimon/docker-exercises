@@ -1,0 +1,7 @@
+#!/bin/bash
+if [ -f "/data/app/Dockerfile" ]; then
+    echo "✅ Success! Local directory is mounted at /data/app."
+else
+    echo "❌ /data/app/Dockerfile not found."
+    echo "   Ensure you mounted the directory using '-v \$(pwd):/data/app'"
+fi

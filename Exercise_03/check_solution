@@ -1,0 +1,22 @@
+#!/bin/bash
+
+ENV_NAME="ml"
+ENV_PATH="/opt/conda/envs/$ENV_NAME"
+PYTHON_EXEC="$ENV_PATH/bin/python"
+
+
+# Check if the environment path exists
+if [ ! -d "$ENV_PATH" ]; then
+    echo "❌ Environment '$ENV_NAME' not found at expected path: $ENV_PATH"
+    echo "Aborting check."
+    exit 1
+fi
+
+
+micromamba run -n ml python -c "import torch" 2>/dev/null
+if [ $? -eq 0 ]; then
+    echo "✅ Success! ML environment exists and torch is importable."
+else
+    echo "❌ PyTorch not found. Did you install the environment and torch?"
+fi
+

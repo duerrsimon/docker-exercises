@@ -1,0 +1,6 @@
+=== EXERCISE 12: Specific Versions ===
+Task: We are currently using 'python:latest', but we need Python 3.7.
+1. Edit the Dockerfile.
+2. Change the 'FROM' line to use 'python:3.7-slim'.
+3. Build and Run.
+4. Run 'check_solution'.

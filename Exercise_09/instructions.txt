@@ -1,0 +1,6 @@
+=== EXERCISE 9: Dockerfile ENV ===
+Task: We want the environment variable 'APP_MODE' to always be set to 'production' inside this image, without needing to type it every time we run 'docker run'.
+1. Edit the 'Dockerfile'.
+2. Add the 'ENV' instruction to set APP_MODE to "production".
+3. Build and Run.
+4. Run 'check_solution'.

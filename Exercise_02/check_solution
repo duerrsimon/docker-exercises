@@ -1,0 +1,7 @@
+#!/bin/bash
+python3 -c "import torch" 2>/dev/null
+if [ $? -eq 0 ]; then
+    echo "✅ Success! PyTorch is importable."
+else
+    echo "❌ PyTorch not found. Did you run 'pip install torch'?"
+fi

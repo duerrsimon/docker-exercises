@@ -1,0 +1,8 @@
+#!/bin/bash
+if [ -f "/app/config.json" ]; then
+    echo "✅ Success! config.json was found."
+    cat /app/config.json
+else
+    echo "❌ /app/config.json not found."
+    echo "   Did you add the copy command to the Dockerfile?"
+fi

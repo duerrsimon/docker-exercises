@@ -1,0 +1,6 @@
+=== EXERCISE 6 ===
+Task: This container needs access to your local files!
+1. Exit this container (type 'exit').
+2. Run it again, but mount your current directory (on host) to '/data/app' (in container).
+   Hint: docker run -it -v ...
+3. Once inside, run 'check_solution'.

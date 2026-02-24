@@ -1,0 +1,15 @@
+=== EXERCISE 13 ===
+
+This exercise provides a Python project with poorly formatted files and a
+pre-configured pre-commit setup.
+
+Your task inside the container:
+1. Check the contents of the file in src/
+2. Stage the files:
+       git add src/
+3. Try to commit and see what happens (use git status and check the files in src/)
+4. For all fixed files, stage them again and commit 
+
+When you're done, run:
+    check_solution
+

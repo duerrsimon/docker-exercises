@@ -1,0 +1,4 @@
+=== EXERCISE 1 ===
+We need to compile a C program, but the compiler is missing!
+Task: Install the 'build-essential' or 'gcc' package using the system package manager (apt).
+Once done, run 'check_solution' to verify.

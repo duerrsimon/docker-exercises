@@ -1,0 +1,7 @@
+=== EXERCISE 10: Working Directory ===
+Task: It is bad practice to work in the root directory.
+1. Edit the Dockerfile.
+2. Use the 'WORKDIR' instruction to change the default directory to '/usr/src/app'.
+   (Note: Docker will create this directory if it doesn't exist).
+3. Build and Run.
+4. Run 'check_solution'.

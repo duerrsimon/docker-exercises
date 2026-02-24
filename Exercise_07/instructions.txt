@@ -1,0 +1,6 @@
+=== EXERCISE 7 ===
+Task: Run the python script 'multithreaded.py' in the background
+1. Run: python multithreaded.py &
+2. Use htop to figure out how many CPU are being utilized
+3. Store the cpu count in an environment variable called "PROGRAM_CPU_COUNT"
+2. Then run: check_solution

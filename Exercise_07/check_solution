@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+
+# Get CPU count from Python
+PY_CPU_COUNT=$(python3 -c "import multiprocessing; print(multiprocessing.cpu_count())")
+
+# Check if PROGRAM_CPU_COUNT is set
+if [ -z "$PROGRAM_CPU_COUNT" ]; then
+    echo "ERROR: PROGRAM_CPU_COUNT is not set."
+    exit 1
+fi
+
+echo "PROGRAM_CPU_COUNT = $PROGRAM_CPU_COUNT"
+echo "Python CPU count   = $PY_CPU_COUNT"
+
+if [ "$PROGRAM_CPU_COUNT" -eq "$PY_CPU_COUNT" ]; then
+    echo "CPU counts match."
+    exit 0
+else
+    echo "ERROR: CPU counts do not match."
+    exit 1
+fi
+

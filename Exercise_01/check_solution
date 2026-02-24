@@ -1,0 +1,6 @@
+#!/bin/bash
+if command -v gcc >/dev/null; then
+    echo "✅ Success! GCC is installed."
+else
+    echo "❌ GCC not found. Try 'apt-get install gcc' (remember to update apt first)."
+fi

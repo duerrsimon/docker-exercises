@@ -1,0 +1,9 @@
+=== EXERCISE 8: Runtime Configuration ===
+Task: This app needs a secret key, but it's missing!
+We do NOT want to hardcode secrets in the Dockerfile.
+
+1. Exit this container (type 'exit').
+2. Run the container again, but inject a variable named 'CONFIG_KEY' with the value '12345'.
+   Hint: Use the '-e' flag.
+   Example: docker run -it -e VARIABLE=VALUE ...
+3. Once inside, run 'check_solution'.

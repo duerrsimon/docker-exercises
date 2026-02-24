@@ -1,0 +1,4 @@
+=== EXERCISE 4 ===
+Task: A file named 'environment.yml' is in your directory.
+Create a micromamba environment based on this file.
+Once done, run 'check_solution' to verify.
